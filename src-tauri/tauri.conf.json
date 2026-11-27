@@ -55,7 +55,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "REMPLACER_PAR_LA_CLE_PUBLIQUE",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY5RjY2MDVDRDc2ODE1QjAKUldTd0ZXalhYR0QyYVhoUWdzeTdhRjNLZ2t4MldMSmp3QXZTSUhHL0ZadTcwbDViNFZ3V0k5QXEK",
       "endpoints": [
         "https://github.com/IfLoud2/FouSpice/releases/latest/download/latest.json"
       ],
