@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Caractéristique I-V d'une diode",
+    "description": "Balayage DC de V1 de 0 à 0,9 V : courant exponentiel, seuil ≈ 0,6–0,7 V. Ouvre Interpréter pour la résistance dynamique."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "yjxhzwwk",
+      "kind": "V",
+      "name": "V1",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0.7",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "9dhkk363",
+      "kind": "D",
+      "name": "D1",
+      "x": 4,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "model": "1N4148"
+    },
+    {
+      "id": "1rzumqls",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "4e8dxon4",
+      "kind": "GND",
+      "name": "",
+      "x": 4,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "1zyyka03",
+      "kind": "NET",
+      "name": "a",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "4pi5vxov",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 4,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "dc",
+    "tran": {
+      "tstop": "5m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "0.9",
+      "step": "1m"
+    },
+    "rows": {
+      "tran": [],
+      "ac": [],
+      "dc": [
+        {
+          "id": "wscny4ai",
+          "expr": "I(D1)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        }
+      ],
+      "noise": []
+    },
+    "meas": {
+      "tran": [],
+      "ac": [],
+      "dc": [
+        {
+          "id": "qrov4gfr",
+          "expr": "cross(I(D1), 1m)"
+        },
+        {
+          "id": "nroo6f4t",
+          "expr": "cross(I(D1), 10m)"
+        }
+      ],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

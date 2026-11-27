@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Bruit d'un préampli (gain 101)",
+    "description": "Source de 10 kΩ : son bruit thermique √(4kTR) ≈ 12,9 nV/√Hz domine. ONOISE = bruit en sortie, INOISE = ramené en entrée. Change RS ou la bande pour voir l'effet sur nrms."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "03k9oz6h",
+      "kind": "OPAMP",
+      "name": "U1",
+      "x": 4,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "model": "TL072"
+    },
+    {
+      "id": "4vlosdsz",
+      "kind": "R",
+      "name": "RG",
+      "x": -2,
+      "y": 1,
+      "rot": 0,
+      "value": "1k"
+    },
+    {
+      "id": "794gpf37",
+      "kind": "GND",
+      "name": "",
+      "x": -2,
+      "y": 3,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "kvt9nfjt",
+      "kind": "R",
+      "name": "RF",
+      "x": 4,
+      "y": -5,
+      "rot": 1,
+      "value": "100k"
+    },
+    {
+      "id": "imipy1rt",
+      "kind": "C",
+      "name": "CF",
+      "x": 4,
+      "y": -9,
+      "rot": 1,
+      "value": "100p"
+    },
+    {
+      "id": "0vxmxqml",
+      "kind": "V",
+      "name": "VIN",
+      "x": -10,
+      "y": 7,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "1m",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "37df1f1u",
+      "kind": "R",
+      "name": "RS",
+      "x": -7,
+      "y": 5,
+      "rot": 1,
+      "value": "10k"
+    },
+    {
+      "id": "d13tuq7t",
+      "kind": "GND",
+      "name": "",
+      "x": -10,
+      "y": 9,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "9mscw89u",
+      "kind": "NET",
+      "name": "in",
+      "x": -10,
+      "y": 5,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "klziw3g7",
+      "kind": "NET",
+      "name": "out",
+      "x": 8,
+      "y": 0,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "nl185971",
+      "kind": "NET",
+      "name": "vcc",
+      "x": 4,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "jdd6won4",
+      "kind": "NET",
+      "name": "vee",
+      "x": 4,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "0q6eaqy0",
+      "kind": "V",
+      "name": "VCC",
+      "x": 14,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "15",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "6hrx1kb5",
+      "kind": "NET",
+      "name": "vcc",
+      "x": 14,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "w9612m8l",
+      "kind": "GND",
+      "name": "",
+      "x": 14,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "8obtqcy3",
+      "kind": "V",
+      "name": "VEE",
+      "x": 18,
+      "y": 0,
+      "rot": 2,
+      "value": "",
+      "src": {
+        "dc": "15",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "ppqf22jw",
+      "kind": "NET",
+      "name": "vee",
+      "x": 18,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "3clwf35r",
+      "kind": "GND",
+      "name": "",
+      "x": 18,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "nafew97h",
+      "a": {
+        "x": 1,
+        "y": -1
+      },
+      "b": {
+        "x": -2,
+        "y": -1
+      }
+    },
+    {
+      "id": "1hhotnpe",
+      "a": {
+        "x": -2,
+        "y": -1
+      },
+      "b": {
+        "x": -2,
+        "y": -5
+      }
+    },
+    {
+      "id": "84d1vepm",
+      "a": {
+        "x": -2,
+        "y": -5
+      },
+      "b": {
+        "x": 2,
+        "y": -5
+      }
+    },
+    {
+      "id": "h2ilwxk1",
+      "a": {
+        "x": 2,
+        "y": -5
+      },
+      "b": {
+        "x": 2,
+        "y": -9
+      }
+    },
+    {
+      "id": "rt4lhbc7",
+      "a": {
+        "x": 6,
+        "y": -5
+      },
+      "b": {
+        "x": 8,
+        "y": -5
+      }
+    },
+    {
+      "id": "30v09a44",
+      "a": {
+        "x": 8,
+        "y": -5
+      },
+      "b": {
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "id": "aciq8rpw",
+      "a": {
+        "x": 8,
+        "y": 0
+      },
+      "b": {
+        "x": 7,
+        "y": 0
+      }
+    },
+    {
+      "id": "nedlbmfb",
+      "a": {
+        "x": 6,
+        "y": -9
+      },
+      "b": {
+        "x": 8,
+        "y": -9
+      }
+    },
+    {
+      "id": "wxam6m50",
+      "a": {
+        "x": 8,
+        "y": -9
+      },
+      "b": {
+        "x": 8,
+        "y": -5
+      }
+    },
+    {
+      "id": "85mctr8k",
+      "a": {
+        "x": -10,
+        "y": 5
+      },
+      "b": {
+        "x": -9,
+        "y": 5
+      }
+    },
+    {
+      "id": "i2ee8tf9",
+      "a": {
+        "x": 1,
+        "y": 1
+      },
+      "b": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "id": "318zfe6o",
+      "a": {
+        "x": 0,
+        "y": 1
+      },
+      "b": {
+        "x": 0,
+        "y": 5
+      }
+    },
+    {
+      "id": "ylbrlrnp",
+      "a": {
+        "x": 0,
+        "y": 5
+      },
+      "b": {
+        "x": -5,
+        "y": 5
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "noise",
+    "tran": {
+      "tstop": "5m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "tn8twvmc",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "pg0encs6",
+          "expr": "db(V(out)/V(in))",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [],
+      "ac": [
+        {
+          "id": "l6dad4kd",
+          "expr": "bw(V(out)/V(in))"
+        }
+      ],
+      "dc": [],
+      "noise": [
+        {
+          "id": "dlkigxi4",
+          "expr": "nrms(ONOISE)"
+        },
+        {
+          "id": "1bwx8jtj",
+          "expr": "nrms(ONOISE, 20, 20k)"
+        },
+        {
+          "id": "twfd6wdb",
+          "expr": "at(INOISE, 1k)"
+        }
+      ]
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "VIN"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

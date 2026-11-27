@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Hacheur abaisseur (buck) avec interrupteur commandé",
+    "description": "S1 commandé par un PWM 20 kHz à 50 % : Vout ≈ α·12 V − Vd ≈ 5,7 V. Observe l'ondulation et le démarrage oscillant (LC peu amorti)."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "hprf6pdp",
+      "kind": "V",
+      "name": "VIN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "12",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "63j8kpqu",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "h16qjt9d",
+      "kind": "NET",
+      "name": "vin",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "rv1zf933",
+      "kind": "SW",
+      "name": "S1",
+      "x": 6,
+      "y": -2,
+      "rot": 1,
+      "value": "",
+      "params": {
+        "vt": "2.5",
+        "vh": "0.1",
+        "ron": "10m",
+        "roff": "1meg"
+      }
+    },
+    {
+      "id": "i4y2sw64",
+      "kind": "NET",
+      "name": "g",
+      "x": 7,
+      "y": -5,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "xd0yibop",
+      "kind": "NET",
+      "name": "0",
+      "x": 5,
+      "y": -5,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "5l2udpvq",
+      "kind": "V",
+      "name": "VG",
+      "x": 14,
+      "y": -8,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "0",
+        "wave": "pulse",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "100n",
+          "tf": "100n",
+          "pw": "25u",
+          "per": "50u"
+        }
+      }
+    },
+    {
+      "id": "f2xucv22",
+      "kind": "GND",
+      "name": "",
+      "x": 14,
+      "y": -6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "l5s5w1d5",
+      "kind": "NET",
+      "name": "g",
+      "x": 14,
+      "y": -10,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "yi2qyqfw",
+      "kind": "D",
+      "name": "D1",
+      "x": 10,
+      "y": 0,
+      "rot": 2,
+      "value": "",
+      "model": "1N5819"
+    },
+    {
+      "id": "cnfy5rcf",
+      "kind": "GND",
+      "name": "",
+      "x": 10,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "feep5898",
+      "kind": "NET",
+      "name": "sw",
+      "x": 10,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "w2psod2w",
+      "kind": "L",
+      "name": "L1",
+      "x": 14,
+      "y": -2,
+      "rot": 1,
+      "value": "100u"
+    },
+    {
+      "id": "3u9svux6",
+      "kind": "C",
+      "name": "C1",
+      "x": 18,
+      "y": 0,
+      "rot": 0,
+      "value": "100u"
+    },
+    {
+      "id": "w2c3w7e0",
+      "kind": "GND",
+      "name": "",
+      "x": 18,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "ksuz19u8",
+      "kind": "R",
+      "name": "RL",
+      "x": 22,
+      "y": 0,
+      "rot": 0,
+      "value": "5"
+    },
+    {
+      "id": "5dlf4xai",
+      "kind": "GND",
+      "name": "",
+      "x": 22,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "b71yr2g2",
+      "kind": "NET",
+      "name": "out",
+      "x": 22,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "lsev5lg8",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 4,
+        "y": -2
+      }
+    },
+    {
+      "id": "jyhpxfcn",
+      "a": {
+        "x": 8,
+        "y": -2
+      },
+      "b": {
+        "x": 10,
+        "y": -2
+      }
+    },
+    {
+      "id": "fve8vn7w",
+      "a": {
+        "x": 10,
+        "y": -2
+      },
+      "b": {
+        "x": 12,
+        "y": -2
+      }
+    },
+    {
+      "id": "5qvlqv3x",
+      "a": {
+        "x": 16,
+        "y": -2
+      },
+      "b": {
+        "x": 18,
+        "y": -2
+      }
+    },
+    {
+      "id": "fz88c8b4",
+      "a": {
+        "x": 18,
+        "y": -2
+      },
+      "b": {
+        "x": 22,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "10m",
+      "tstep": "0.2u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "qs2zso2t",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "cq3wd3oh",
+          "expr": "V(sw)",
+          "plot": 2,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "4m5mmnee",
+          "expr": "at(V(out), 9.9m)"
+        },
+        {
+          "id": "32bbjbp5",
+          "expr": "pp(V(sw))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

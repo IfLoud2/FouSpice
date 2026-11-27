@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Comparateur à hystérésis (trigger de Schmitt)",
+    "description": "Bascule haut à +0,5 V et bas à −0,5 V (hystérésis 1 V) : insensible au bruit autour de zéro. Mets l'hystérésis à 0 pour comparer."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "4s3qlwdz",
+      "kind": "V",
+      "name": "VIN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "2",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "mj02s90h",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "650g6yla",
+      "kind": "NET",
+      "name": "in",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "dymatxr1",
+      "kind": "COMP",
+      "name": "CMP1",
+      "x": 6,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "params": {
+        "vhi": "5",
+        "vlo": "0",
+        "hyst": "1"
+      }
+    },
+    {
+      "id": "o6gjzx4h",
+      "kind": "NET",
+      "name": "0",
+      "x": 3,
+      "y": -1,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "uhdzaodp",
+      "kind": "NET",
+      "name": "out",
+      "x": 9,
+      "y": 0,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "4q7cnncw",
+      "kind": "R",
+      "name": "RL",
+      "x": 9,
+      "y": 2,
+      "rot": 0,
+      "value": "10k"
+    },
+    {
+      "id": "2xkwbcyb",
+      "kind": "GND",
+      "name": "",
+      "x": 9,
+      "y": 4,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "09de09cq",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 1,
+        "y": -2
+      }
+    },
+    {
+      "id": "068lr4lw",
+      "a": {
+        "x": 1,
+        "y": -2
+      },
+      "b": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "id": "tpkdkw6z",
+      "a": {
+        "x": 1,
+        "y": 1
+      },
+      "b": {
+        "x": 3,
+        "y": 1
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "3m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "81t9myd9",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "ip512v2p",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "eft06p96",
+          "expr": "at(V(out), 1.0239m)"
+        },
+        {
+          "id": "l94dw44v",
+          "expr": "at(V(out), 1.0569m)"
+        },
+        {
+          "id": "rue5o4gc",
+          "expr": "freq(V(out))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

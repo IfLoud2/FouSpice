@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Circuit RLC série",
+    "description": "Résonance à 1/(2π√LC) ≈ 5,03 kHz, Q ≈ 3,2. En transitoire : réponse oscillante à un échelon."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "4myq7k0a",
+      "kind": "V",
+      "name": "V1",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "pulse",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "1",
+          "td": "0",
+          "tr": "1u",
+          "tf": "1u",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "7ibjv2tq",
+      "kind": "R",
+      "name": "R1",
+      "x": 4,
+      "y": -2,
+      "rot": 1,
+      "value": "10"
+    },
+    {
+      "id": "ot1ybyut",
+      "kind": "L",
+      "name": "L1",
+      "x": 8,
+      "y": -2,
+      "rot": 1,
+      "value": "1m"
+    },
+    {
+      "id": "o44dslpg",
+      "kind": "C",
+      "name": "C1",
+      "x": 12,
+      "y": 0,
+      "rot": 0,
+      "value": "1u"
+    },
+    {
+      "id": "j86qon2f",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "9j8es22e",
+      "kind": "GND",
+      "name": "",
+      "x": 12,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "355vdwxg",
+      "kind": "NET",
+      "name": "in",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "4yd3t90u",
+      "kind": "NET",
+      "name": "out",
+      "x": 12,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "evgfdqbg",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 2,
+        "y": -2
+      }
+    },
+    {
+      "id": "lexid1vn",
+      "a": {
+        "x": 10,
+        "y": -2
+      },
+      "b": {
+        "x": 12,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "ac",
+    "tran": {
+      "tstop": "1m",
+      "tstep": "0.5u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "100",
+      "fstop": "100k",
+      "ppd": "200"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "gx99mngs",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "e6ovqou4",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "fqdjs0zh",
+          "expr": "db(V(out)/V(in))",
+          "plot": 1,
+          "color": "#EDB120",
+          "on": true
+        },
+        {
+          "id": "bq0lxyc9",
+          "expr": "ph(V(out)/V(in))",
+          "plot": 2,
+          "color": "#7E2F8E",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "goiznz76",
+          "expr": "max(V(out))"
+        },
+        {
+          "id": "et4bqir4",
+          "expr": "xmax(V(out))"
+        }
+      ],
+      "ac": [
+        {
+          "id": "7p6cdzf9",
+          "expr": "xmax(db(V(out)/V(in)))"
+        },
+        {
+          "id": "kb0ei2x0",
+          "expr": "max(db(V(out)/V(in)))"
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

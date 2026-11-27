@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Réseau de caractéristiques Ic(Vce) du 2N2222",
+    "description": "Balayage DC de VCE, paramètre IB de 10 µA à 50 µA : zone de saturation à gauche, zone active (Ic ≈ β·IB) ensuite. Active « Paramètre » pour voir la famille."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "c824aq1f",
+      "kind": "I",
+      "name": "IB",
+      "x": 4,
+      "y": 0,
+      "rot": 2,
+      "value": "",
+      "src": {
+        "dc": "20u",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "a2y42oz4",
+      "kind": "GND",
+      "name": "",
+      "x": 4,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "jlc06kop",
+      "kind": "Q",
+      "name": "Q1",
+      "x": 10,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "model": "2N2222"
+    },
+    {
+      "id": "maf7xz3e",
+      "kind": "GND",
+      "name": "",
+      "x": 10,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "fy34u63u",
+      "kind": "V",
+      "name": "VCE",
+      "x": 16,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "5",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "gn5bb7bb",
+      "kind": "GND",
+      "name": "",
+      "x": 16,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "yhj88a86",
+      "kind": "NET",
+      "name": "b",
+      "x": 6,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "hsryig0u",
+      "kind": "NET",
+      "name": "c",
+      "x": 10,
+      "y": -4,
+      "rot": 2,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "23tv2epc",
+      "a": {
+        "x": 4,
+        "y": -2
+      },
+      "b": {
+        "x": 6,
+        "y": -2
+      }
+    },
+    {
+      "id": "eao8jpo6",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "id": "1t2qlrd4",
+      "a": {
+        "x": 6,
+        "y": 0
+      },
+      "b": {
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "id": "xnu4yhzr",
+      "a": {
+        "x": 10,
+        "y": -2
+      },
+      "b": {
+        "x": 10,
+        "y": -4
+      }
+    },
+    {
+      "id": "40rtq15a",
+      "a": {
+        "x": 10,
+        "y": -4
+      },
+      "b": {
+        "x": 16,
+        "y": -4
+      }
+    },
+    {
+      "id": "tgfvwjpb",
+      "a": {
+        "x": 16,
+        "y": -4
+      },
+      "b": {
+        "x": 16,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "dc",
+    "tran": {
+      "tstop": "5m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "VCE",
+      "start": "0",
+      "stop": "10",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [],
+      "ac": [],
+      "dc": [
+        {
+          "id": "ki09sc8r",
+          "expr": "I(Q1)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        }
+      ],
+      "noise": []
+    },
+    "meas": {
+      "tran": [],
+      "ac": [],
+      "dc": [
+        {
+          "id": "msj9gjvb",
+          "expr": "at(I(Q1), 5)"
+        },
+        {
+          "id": "zi1hpmby",
+          "expr": "at(I(Q1), 5)/20u"
+        }
+      ],
+      "noise": []
+    },
+    "step": {
+      "on": true,
+      "part": "IB",
+      "param": "dc",
+      "mode": "lin",
+      "from": "10u",
+      "to": "50u",
+      "by": "10u",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

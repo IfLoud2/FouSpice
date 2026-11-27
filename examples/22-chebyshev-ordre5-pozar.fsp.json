@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Chebyshev 0,5 dB, 5e ordre, ladder LC 50 Ω",
+    "description": "Filtre de référence (Pozar, Microwave Engineering, table des prototypes ; Matthaei-Young-Jones) : g = 1.7058, 1.2296, 2.5409, 1.2296, 1.7058, fc = 1 MHz, R0 = 50 Ω. Attendu : ondulation 0,5 dB, −3 dB à 1,0593 MHz, −42,0 dB à 2 MHz. 2·V(out)/V(in) compense le diviseur 50/50."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "cvmm29a0",
+      "kind": "V",
+      "name": "VIN",
+      "x": -12,
+      "y": 4,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "pulse",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "1",
+          "td": "1u",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "10u",
+          "per": "20u"
+        }
+      }
+    },
+    {
+      "id": "go6dp87i",
+      "kind": "GND",
+      "name": "",
+      "x": -12,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "1ltky6so",
+      "kind": "R",
+      "name": "RS",
+      "x": -9,
+      "y": 2,
+      "rot": 1,
+      "value": "50"
+    },
+    {
+      "id": "am7tyzu0",
+      "kind": "C",
+      "name": "C1",
+      "x": -5,
+      "y": 4,
+      "rot": 0,
+      "value": "5.4298n"
+    },
+    {
+      "id": "2kxppbw6",
+      "kind": "GND",
+      "name": "",
+      "x": -5,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "fwl6hfos",
+      "kind": "L",
+      "name": "L2",
+      "x": -1,
+      "y": 2,
+      "rot": 1,
+      "value": "9.78493u"
+    },
+    {
+      "id": "lbqu3mze",
+      "kind": "C",
+      "name": "C3",
+      "x": 3,
+      "y": 4,
+      "rot": 0,
+      "value": "8.08788n"
+    },
+    {
+      "id": "hb0fspxw",
+      "kind": "GND",
+      "name": "",
+      "x": 3,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "m83r1g8m",
+      "kind": "L",
+      "name": "L4",
+      "x": 7,
+      "y": 2,
+      "rot": 1,
+      "value": "9.78493u"
+    },
+    {
+      "id": "rc6n7r95",
+      "kind": "C",
+      "name": "C5",
+      "x": 11,
+      "y": 4,
+      "rot": 0,
+      "value": "5.4298n"
+    },
+    {
+      "id": "xmptegup",
+      "kind": "GND",
+      "name": "",
+      "x": 11,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "cmx7oxry",
+      "kind": "R",
+      "name": "RL",
+      "x": 15,
+      "y": 4,
+      "rot": 0,
+      "value": "50"
+    },
+    {
+      "id": "bsmo2lnd",
+      "kind": "GND",
+      "name": "",
+      "x": 15,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "x3wrd9ni",
+      "kind": "NET",
+      "name": "in",
+      "x": -12,
+      "y": 2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "zyt356pe",
+      "kind": "NET",
+      "name": "out",
+      "x": 15,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "49xvaphb",
+      "a": {
+        "x": -12,
+        "y": 2
+      },
+      "b": {
+        "x": -11,
+        "y": 2
+      }
+    },
+    {
+      "id": "cbfgduke",
+      "a": {
+        "x": -7,
+        "y": 2
+      },
+      "b": {
+        "x": -5,
+        "y": 2
+      }
+    },
+    {
+      "id": "p46ang4s",
+      "a": {
+        "x": -5,
+        "y": 2
+      },
+      "b": {
+        "x": -3,
+        "y": 2
+      }
+    },
+    {
+      "id": "9enzdgx6",
+      "a": {
+        "x": 1,
+        "y": 2
+      },
+      "b": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "coiusi3q",
+      "a": {
+        "x": 3,
+        "y": 2
+      },
+      "b": {
+        "x": 5,
+        "y": 2
+      }
+    },
+    {
+      "id": "14mfkxx8",
+      "a": {
+        "x": 9,
+        "y": 2
+      },
+      "b": {
+        "x": 11,
+        "y": 2
+      }
+    },
+    {
+      "id": "h67ao5k6",
+      "a": {
+        "x": 11,
+        "y": 2
+      },
+      "b": {
+        "x": 15,
+        "y": 2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "ac",
+    "tran": {
+      "tstop": "12u",
+      "tstep": "5n",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10k",
+      "fstop": "10meg",
+      "ppd": "200"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "stajeqfn",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "3onkc4tl",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "cqr732tk",
+          "expr": "db(2*V(out)/V(in))",
+          "plot": 1,
+          "color": "#EDB120",
+          "on": true
+        },
+        {
+          "id": "pcfuqbhx",
+          "expr": "gd(V(out)/V(in))",
+          "plot": 2,
+          "color": "#7E2F8E",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "8fqkckcr",
+          "expr": "max(V(out))"
+        },
+        {
+          "id": "m2n661yz",
+          "expr": "xmax(V(out))"
+        },
+        {
+          "id": "zp2fagej",
+          "expr": "at(V(out), 10u)"
+        }
+      ],
+      "ac": [
+        {
+          "id": "xl2zgofq",
+          "expr": "cross(db(2*V(out)/V(in)), -3)"
+        },
+        {
+          "id": "bwigfayg",
+          "expr": "at(db(2*V(out)/V(in)), 809.017k)"
+        },
+        {
+          "id": "9pjqjlar",
+          "expr": "at(db(2*V(out)/V(in)), 587.785k)"
+        },
+        {
+          "id": "gijxydzg",
+          "expr": "at(db(2*V(out)/V(in)), 309.017k)"
+        },
+        {
+          "id": "r90myxhu",
+          "expr": "at(db(2*V(out)/V(in)), 2meg)"
+        },
+        {
+          "id": "1cs41vm8",
+          "expr": "at(db(2*V(out)/V(in)), 3meg)"
+        },
+        {
+          "id": "ruhq6l2b",
+          "expr": "at(gd(V(out)/V(in)), 10k)"
+        },
+        {
+          "id": "bxm8wmj8",
+          "expr": "at(gd(V(out)/V(in)), 950k)"
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

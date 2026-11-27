@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Ampli non-inverseur (gain 11)",
+    "description": "Gain 1 + RF/RG = 11 (20,8 dB), en phase avec l'entrée."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "qrgxxaoe",
+      "kind": "OPAMP",
+      "name": "U1",
+      "x": 4,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "model": "TL072"
+    },
+    {
+      "id": "etkqw2zw",
+      "kind": "R",
+      "name": "RG",
+      "x": -2,
+      "y": 1,
+      "rot": 0,
+      "value": "1k"
+    },
+    {
+      "id": "buz9fi6t",
+      "kind": "GND",
+      "name": "",
+      "x": -2,
+      "y": 3,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "d6mx9kh8",
+      "kind": "R",
+      "name": "RF",
+      "x": 4,
+      "y": -5,
+      "rot": 1,
+      "value": "10k"
+    },
+    {
+      "id": "vbxktire",
+      "kind": "V",
+      "name": "VIN",
+      "x": -6,
+      "y": 7,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "0.5",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "7nyo81fo",
+      "kind": "GND",
+      "name": "",
+      "x": -6,
+      "y": 9,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "pppb9dm0",
+      "kind": "NET",
+      "name": "in",
+      "x": -6,
+      "y": 5,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "5tt6m9e9",
+      "kind": "NET",
+      "name": "out",
+      "x": 8,
+      "y": 0,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "p2074ews",
+      "kind": "NET",
+      "name": "vcc",
+      "x": 4,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "5d532g8x",
+      "kind": "NET",
+      "name": "vee",
+      "x": 4,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "e6wp73u4",
+      "kind": "V",
+      "name": "VCC",
+      "x": 14,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "15",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "947zkmh3",
+      "kind": "NET",
+      "name": "vcc",
+      "x": 14,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "y01ml72y",
+      "kind": "GND",
+      "name": "",
+      "x": 14,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "0kmj39pt",
+      "kind": "V",
+      "name": "VEE",
+      "x": 18,
+      "y": 0,
+      "rot": 2,
+      "value": "",
+      "src": {
+        "dc": "15",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "bhdzl90h",
+      "kind": "NET",
+      "name": "vee",
+      "x": 18,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "v9buu2ew",
+      "kind": "GND",
+      "name": "",
+      "x": 18,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "trwlekw2",
+      "a": {
+        "x": 1,
+        "y": -1
+      },
+      "b": {
+        "x": -2,
+        "y": -1
+      }
+    },
+    {
+      "id": "474y8jmu",
+      "a": {
+        "x": -2,
+        "y": -1
+      },
+      "b": {
+        "x": -2,
+        "y": -5
+      }
+    },
+    {
+      "id": "bxj9du7u",
+      "a": {
+        "x": -2,
+        "y": -5
+      },
+      "b": {
+        "x": 2,
+        "y": -5
+      }
+    },
+    {
+      "id": "vf770vqq",
+      "a": {
+        "x": 6,
+        "y": -5
+      },
+      "b": {
+        "x": 8,
+        "y": -5
+      }
+    },
+    {
+      "id": "yxgjydyj",
+      "a": {
+        "x": 8,
+        "y": -5
+      },
+      "b": {
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "id": "c9nfnt6f",
+      "a": {
+        "x": 8,
+        "y": 0
+      },
+      "b": {
+        "x": 7,
+        "y": 0
+      }
+    },
+    {
+      "id": "lufiyoqq",
+      "a": {
+        "x": 1,
+        "y": 1
+      },
+      "b": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "id": "6krmkn9a",
+      "a": {
+        "x": 0,
+        "y": 1
+      },
+      "b": {
+        "x": 0,
+        "y": 5
+      }
+    },
+    {
+      "id": "62jyshs1",
+      "a": {
+        "x": 0,
+        "y": 5
+      },
+      "b": {
+        "x": -6,
+        "y": 5
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "ac",
+    "tran": {
+      "tstop": "3m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "10meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "pamgbxim",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "2myypzbl",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "erdvwdh1",
+          "expr": "db(V(out)/V(in))",
+          "plot": 1,
+          "color": "#EDB120",
+          "on": true
+        },
+        {
+          "id": "hp6zt7ad",
+          "expr": "ph(V(out)/V(in))",
+          "plot": 2,
+          "color": "#7E2F8E",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "whghti00",
+          "expr": "pp(V(out))/pp(V(in))"
+        }
+      ],
+      "ac": [
+        {
+          "id": "psn196f1",
+          "expr": "at(db(V(out)/V(in)), 1k)"
+        },
+        {
+          "id": "u9l5l4nj",
+          "expr": "bw(V(out)/V(in))"
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

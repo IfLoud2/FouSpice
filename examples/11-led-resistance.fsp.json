@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "LED + résistance de limitation",
+    "description": "I = (5 V − VF)/220 Ω. Active Dynamic DC pour lire les tensions, balaye R1 pour régler le courant."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "rfw4ga5c",
+      "kind": "V",
+      "name": "V1",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "5",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "wyevyqqq",
+      "kind": "R",
+      "name": "R1",
+      "x": 4,
+      "y": -2,
+      "rot": 3,
+      "value": "220"
+    },
+    {
+      "id": "elh0rczd",
+      "kind": "D",
+      "name": "D1",
+      "x": 8,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "model": "LED_RED"
+    },
+    {
+      "id": "yp5nhxo9",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "1uh1m6lr",
+      "kind": "GND",
+      "name": "",
+      "x": 8,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "fuupqolj",
+      "kind": "NET",
+      "name": "a",
+      "x": 8,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "kutxj58d",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 2,
+        "y": -2
+      }
+    },
+    {
+      "id": "qdhyrkr0",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 8,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "1m",
+      "tstep": "10u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "ala5dfuy",
+          "expr": "I(R1)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "30oowm1h",
+          "expr": "V(a)",
+          "plot": 2,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "aoh20h8w",
+          "expr": "avg(I(R1))"
+        },
+        {
+          "id": "ixblodcq",
+          "expr": "avg(V(a))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

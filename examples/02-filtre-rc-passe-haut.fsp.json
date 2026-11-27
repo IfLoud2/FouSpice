@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Filtre RC passe-haut",
+    "description": "Coupure à 1,59 kHz, +20 dB/décade sous la coupure."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "f3xagon5",
+      "kind": "V",
+      "name": "V1",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "i3qp6w6w",
+      "kind": "C",
+      "name": "C1",
+      "x": 4,
+      "y": -2,
+      "rot": 1,
+      "value": "100n"
+    },
+    {
+      "id": "p3j3sbdz",
+      "kind": "R",
+      "name": "R1",
+      "x": 8,
+      "y": 0,
+      "rot": 0,
+      "value": "1k"
+    },
+    {
+      "id": "o6jh70sv",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "xumacdrh",
+      "kind": "GND",
+      "name": "",
+      "x": 8,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "czscl0ng",
+      "kind": "NET",
+      "name": "in",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "3dd5y735",
+      "kind": "NET",
+      "name": "out",
+      "x": 8,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "7g0hd8gv",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 2,
+        "y": -2
+      }
+    },
+    {
+      "id": "4g8b4t5h",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 8,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "ac",
+    "tran": {
+      "tstop": "5m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "tks350xq",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "5fpfui61",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "e3my52xz",
+          "expr": "db(V(out)/V(in))",
+          "plot": 1,
+          "color": "#EDB120",
+          "on": true
+        },
+        {
+          "id": "dhg47r4c",
+          "expr": "ph(V(out)/V(in))",
+          "plot": 2,
+          "color": "#7E2F8E",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [],
+      "ac": [
+        {
+          "id": "t6y2sewu",
+          "expr": "cross(db(V(out)/V(in)), -3)"
+        },
+        {
+          "id": "c1d0et2a",
+          "expr": "at(db(V(out)/V(in)), 100)"
+        },
+        {
+          "id": "pphxntys",
+          "expr": "at(ph(V(out)/V(in)), 1.59k)"
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

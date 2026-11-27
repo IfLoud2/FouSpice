@@ -1,0 +1,39 @@
+{
+  "name": "fouspice",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri",
+    "setup:ngspice": "powershell -ExecutionPolicy Bypass -File scripts/setup-ngspice.ps1",
+    "setup:updater": "powershell -ExecutionPolicy Bypass -File scripts/setup-updater.ps1",
+    "build:exe": "powershell -ExecutionPolicy Bypass -File scripts/build-exe.ps1",
+    "release": "powershell -ExecutionPolicy Bypass -File scripts/release.ps1",
+    "fsp": "tsx scripts/fsp.ts",
+    "selftest": "tsx scripts/selftest.ts",
+    "mcp": "tsx mcp/fspice-mcp.ts",
+    "cli:build": "cargo build --release --bin fspice-cli --manifest-path src-tauri/Cargo.toml",
+    "check": "tsc --noEmit && cargo test --manifest-path src-tauri/Cargo.toml --lib && tsx scripts/selftest.ts"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "dockview-react": "^8.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uplot": "^1.6.31",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}

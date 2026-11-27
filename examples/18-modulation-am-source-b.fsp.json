@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modulation d'amplitude avec une source B",
+    "description": "B1 = (1 + V(m))·V(c) : porteuse 10 kHz modulée à 50 % par 1 kHz. Vue FFT : raie à 10 kHz et bandes latérales à 9 et 11 kHz."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "c0hydpwy",
+      "kind": "V",
+      "name": "VC",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "0",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "10k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "sijldw48",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "v1j0dhwh",
+      "kind": "NET",
+      "name": "c",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "y1wb3vdb",
+      "kind": "V",
+      "name": "VM",
+      "x": 5,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "0",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "0.5",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "fu6sc1cn",
+      "kind": "GND",
+      "name": "",
+      "x": 5,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "1p1py2v8",
+      "kind": "NET",
+      "name": "m",
+      "x": 5,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "05ux28hk",
+      "kind": "B",
+      "name": "B1",
+      "x": 11,
+      "y": 0,
+      "rot": 0,
+      "value": "V=(1+V(m))*V(c)"
+    },
+    {
+      "id": "cpmcl2u9",
+      "kind": "GND",
+      "name": "",
+      "x": 11,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "xf2mzcy6",
+      "kind": "NET",
+      "name": "am",
+      "x": 15,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "p5v9bwvn",
+      "kind": "R",
+      "name": "RL",
+      "x": 15,
+      "y": 0,
+      "rot": 0,
+      "value": "1k"
+    },
+    {
+      "id": "lorntpxx",
+      "kind": "GND",
+      "name": "",
+      "x": 15,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "mzqyxsrc",
+      "a": {
+        "x": 11,
+        "y": -2
+      },
+      "b": {
+        "x": 15,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "5m",
+      "tstep": "0.5u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "m2oyrlsi",
+          "expr": "V(am)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "kmexivyx",
+          "expr": "V(m)",
+          "plot": 2,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "jeknmpx1",
+          "expr": "max(V(am))"
+        },
+        {
+          "id": "7n7px9fp",
+          "expr": "min(V(am))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

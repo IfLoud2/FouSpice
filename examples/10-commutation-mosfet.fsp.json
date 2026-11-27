@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Commutation MOSFET IRF540",
+    "description": "Charge de 10 Ω commandée par un créneau 0–10 V à 1 kHz. Mesure des temps de commutation."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "kh6ks54k",
+      "kind": "M",
+      "name": "M1",
+      "x": 8,
+      "y": 2,
+      "rot": 0,
+      "value": "",
+      "model": "IRF540"
+    },
+    {
+      "id": "vg4dxvs9",
+      "kind": "GND",
+      "name": "",
+      "x": 8,
+      "y": 4,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "f6evxrae",
+      "kind": "R",
+      "name": "RL",
+      "x": 8,
+      "y": -3,
+      "rot": 0,
+      "value": "10"
+    },
+    {
+      "id": "8y3acwl1",
+      "kind": "NET",
+      "name": "vdd",
+      "x": 8,
+      "y": -5,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "bhqbnz83",
+      "kind": "R",
+      "name": "RG",
+      "x": 1,
+      "y": 2,
+      "rot": 1,
+      "value": "100"
+    },
+    {
+      "id": "n9u70nbl",
+      "kind": "V",
+      "name": "VG",
+      "x": -4,
+      "y": 4,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "0",
+        "wave": "pulse",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "10",
+          "td": "0",
+          "tr": "50n",
+          "tf": "50n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "sruh4w57",
+      "kind": "GND",
+      "name": "",
+      "x": -4,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "lbva2bri",
+      "kind": "NET",
+      "name": "g",
+      "x": 5,
+      "y": 2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "3la40x9d",
+      "kind": "NET",
+      "name": "d",
+      "x": 8,
+      "y": -1,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "rj8m6lvv",
+      "kind": "V",
+      "name": "VDD",
+      "x": 14,
+      "y": 2,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "12",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "kzf3ha23",
+      "kind": "NET",
+      "name": "vdd",
+      "x": 14,
+      "y": 0,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "qwci1k3k",
+      "kind": "GND",
+      "name": "",
+      "x": 14,
+      "y": 4,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "wyvcr8k1",
+      "a": {
+        "x": 8,
+        "y": -1
+      },
+      "b": {
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "id": "bwgnqpic",
+      "a": {
+        "x": 3,
+        "y": 2
+      },
+      "b": {
+        "x": 6,
+        "y": 2
+      }
+    },
+    {
+      "id": "eal3p8sv",
+      "a": {
+        "x": -4,
+        "y": 2
+      },
+      "b": {
+        "x": -1,
+        "y": 2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "3m",
+      "tstep": "0.2u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "cc8pnqjo",
+          "expr": "V(g)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "niljk4sn",
+          "expr": "V(d)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        },
+        {
+          "id": "2ee8v37g",
+          "expr": "I(RL)",
+          "plot": 2,
+          "color": "#EDB120",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "qf3s2g86",
+          "expr": "fall(V(d))"
+        },
+        {
+          "id": "7o9gcclz",
+          "expr": "rise(V(d))"
+        },
+        {
+          "id": "wunu0c97",
+          "expr": "max(I(RL))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

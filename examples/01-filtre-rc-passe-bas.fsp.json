@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Filtre RC passe-bas",
+    "description": "Coupure à 1/(2πRC) ≈ 1,59 kHz, pente −20 dB/décade."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "zj0vhvst",
+      "kind": "V",
+      "name": "V1",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "fwy921io",
+      "kind": "R",
+      "name": "R1",
+      "x": 4,
+      "y": -2,
+      "rot": 1,
+      "value": "1k"
+    },
+    {
+      "id": "sivxvwa6",
+      "kind": "C",
+      "name": "C1",
+      "x": 8,
+      "y": 0,
+      "rot": 0,
+      "value": "100n"
+    },
+    {
+      "id": "0spmor9d",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "4ovvxazc",
+      "kind": "GND",
+      "name": "",
+      "x": 8,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "n2nche9c",
+      "kind": "NET",
+      "name": "in",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "by0ujhsd",
+      "kind": "NET",
+      "name": "out",
+      "x": 8,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "z7eafw12",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 2,
+        "y": -2
+      }
+    },
+    {
+      "id": "enc1w0s0",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 8,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "ac",
+    "tran": {
+      "tstop": "5m",
+      "tstep": "1u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "78vd2ptu",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "a6x266jm",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "120xa3hz",
+          "expr": "db(V(out)/V(in))",
+          "plot": 1,
+          "color": "#EDB120",
+          "on": true
+        },
+        {
+          "id": "0ryuqn45",
+          "expr": "ph(V(out)/V(in))",
+          "plot": 2,
+          "color": "#7E2F8E",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "hdt4uw9j",
+          "expr": "pp(V(out))"
+        },
+        {
+          "id": "qlfuo4f2",
+          "expr": "pp(V(out))/pp(V(in))"
+        }
+      ],
+      "ac": [
+        {
+          "id": "x48gcwv2",
+          "expr": "bw(V(out)/V(in))"
+        },
+        {
+          "id": "gto3y7yi",
+          "expr": "at(ph(V(out)/V(in)), 1k)"
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

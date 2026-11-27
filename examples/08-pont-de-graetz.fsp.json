@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Pont de Graetz (double alternance)",
+    "description": "Redressement des deux alternances : ondulation à 100 Hz, crête ≈ 12 V − 2×0,8 V."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "p4bqoqy5",
+      "kind": "V",
+      "name": "VIN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "0",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "12",
+          "freq": "50"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "xg43blnm",
+      "kind": "D",
+      "name": "D1",
+      "x": 4,
+      "y": -2,
+      "rot": 3,
+      "value": "",
+      "model": "1N4007"
+    },
+    {
+      "id": "clinq4w6",
+      "kind": "D",
+      "name": "D2",
+      "x": 4,
+      "y": 2,
+      "rot": 3,
+      "value": "",
+      "model": "1N4007"
+    },
+    {
+      "id": "hdbrf4ie",
+      "kind": "D",
+      "name": "D3",
+      "x": 4,
+      "y": -6,
+      "rot": 1,
+      "value": "",
+      "model": "1N4007"
+    },
+    {
+      "id": "p9558ewg",
+      "kind": "D",
+      "name": "D4",
+      "x": 4,
+      "y": 6,
+      "rot": 1,
+      "value": "",
+      "model": "1N4007"
+    },
+    {
+      "id": "b4zuhbva",
+      "kind": "GND",
+      "name": "",
+      "x": 9,
+      "y": 6,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "uq1ihhq8",
+      "kind": "R",
+      "name": "RL",
+      "x": 12,
+      "y": 0,
+      "rot": 0,
+      "value": "1k"
+    },
+    {
+      "id": "jmphn0kd",
+      "kind": "C",
+      "name": "C1",
+      "x": 17,
+      "y": 0,
+      "rot": 0,
+      "value": "220u"
+    },
+    {
+      "id": "e63wjwo8",
+      "kind": "NET",
+      "name": "a",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "tqus63qc",
+      "kind": "NET",
+      "name": "b",
+      "x": 0,
+      "y": 2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "obogmkx7",
+      "kind": "NET",
+      "name": "out",
+      "x": 13,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "khko03vs",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 2,
+        "y": -2
+      }
+    },
+    {
+      "id": "ccijup7k",
+      "a": {
+        "x": 0,
+        "y": 2
+      },
+      "b": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "bjy5x4su",
+      "a": {
+        "x": 2,
+        "y": -6
+      },
+      "b": {
+        "x": 1,
+        "y": -6
+      }
+    },
+    {
+      "id": "ns10eyq9",
+      "a": {
+        "x": 1,
+        "y": -6
+      },
+      "b": {
+        "x": 1,
+        "y": -2
+      }
+    },
+    {
+      "id": "8eas12xp",
+      "a": {
+        "x": 2,
+        "y": 6
+      },
+      "b": {
+        "x": 1,
+        "y": 6
+      }
+    },
+    {
+      "id": "r1zprygo",
+      "a": {
+        "x": 1,
+        "y": 6
+      },
+      "b": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "id": "ah14nmiq",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 7,
+        "y": -2
+      }
+    },
+    {
+      "id": "2m5fqq58",
+      "a": {
+        "x": 7,
+        "y": -2
+      },
+      "b": {
+        "x": 7,
+        "y": 2
+      }
+    },
+    {
+      "id": "yi9pe9lm",
+      "a": {
+        "x": 7,
+        "y": 2
+      },
+      "b": {
+        "x": 6,
+        "y": 2
+      }
+    },
+    {
+      "id": "db9u418u",
+      "a": {
+        "x": 6,
+        "y": -6
+      },
+      "b": {
+        "x": 9,
+        "y": -6
+      }
+    },
+    {
+      "id": "pl6tjvyi",
+      "a": {
+        "x": 9,
+        "y": -6
+      },
+      "b": {
+        "x": 9,
+        "y": 6
+      }
+    },
+    {
+      "id": "c81s6iog",
+      "a": {
+        "x": 9,
+        "y": 6
+      },
+      "b": {
+        "x": 6,
+        "y": 6
+      }
+    },
+    {
+      "id": "q4joszyd",
+      "a": {
+        "x": 7,
+        "y": -2
+      },
+      "b": {
+        "x": 17,
+        "y": -2
+      }
+    },
+    {
+      "id": "y7126jpm",
+      "a": {
+        "x": 12,
+        "y": 2
+      },
+      "b": {
+        "x": 12,
+        "y": 6
+      }
+    },
+    {
+      "id": "w6tzu2m7",
+      "a": {
+        "x": 12,
+        "y": 6
+      },
+      "b": {
+        "x": 9,
+        "y": 6
+      }
+    },
+    {
+      "id": "3sboa20z",
+      "a": {
+        "x": 17,
+        "y": 2
+      },
+      "b": {
+        "x": 17,
+        "y": 6
+      }
+    },
+    {
+      "id": "xkf571v0",
+      "a": {
+        "x": 17,
+        "y": 6
+      },
+      "b": {
+        "x": 12,
+        "y": 6
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "100m",
+      "tstep": "20u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "s589ly9v",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "7udgthm6",
+          "expr": "V(a,b)",
+          "plot": 2,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "lcfmx93t",
+          "expr": "max(V(out))"
+        },
+        {
+          "id": "9g137jb3",
+          "expr": "avg(V(out))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

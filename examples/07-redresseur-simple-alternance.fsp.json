@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Redresseur simple alternance + filtrage",
+    "description": "Crête ≈ 10 V − 0,8 V. Ondulation ≈ I/(f·C) ≈ 1,7 V. Balaye C1 pour voir l'effet."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "5fxcu5th",
+      "kind": "V",
+      "name": "VIN",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "0",
+        "wave": "sin",
+        "sin": {
+          "off": "0",
+          "amp": "10",
+          "freq": "50"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "uqhr8uk2",
+      "kind": "D",
+      "name": "D1",
+      "x": 4,
+      "y": -2,
+      "rot": 3,
+      "value": "",
+      "model": "1N4007"
+    },
+    {
+      "id": "gpcyj7eg",
+      "kind": "C",
+      "name": "C1",
+      "x": 8,
+      "y": 0,
+      "rot": 0,
+      "value": "100u"
+    },
+    {
+      "id": "fr59say0",
+      "kind": "R",
+      "name": "RL",
+      "x": 12,
+      "y": 0,
+      "rot": 0,
+      "value": "1k"
+    },
+    {
+      "id": "z8ucb7db",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "aziyi9p5",
+      "kind": "GND",
+      "name": "",
+      "x": 8,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "dne0g003",
+      "kind": "GND",
+      "name": "",
+      "x": 12,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "cdlqufek",
+      "kind": "NET",
+      "name": "in",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "chwwbtdq",
+      "kind": "NET",
+      "name": "out",
+      "x": 10,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "i7rraksj",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 2,
+        "y": -2
+      }
+    },
+    {
+      "id": "g5lxjypu",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 12,
+        "y": -2
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "100m",
+      "tstep": "20u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "xta2pxv9",
+          "expr": "V(in)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "v5nf8n6w",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "smyf5ojh",
+          "expr": "max(V(out))"
+        },
+        {
+          "id": "g8xrp74i",
+          "expr": "avg(V(out))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

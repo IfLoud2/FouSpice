@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Diviseur de tension",
+    "description": "Vout = 12 × R2/(R1+R2) ≈ 3,84 V. Idéal pour essayer Dynamic DC et le balayage de R2."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "6auukv1n",
+      "kind": "V",
+      "name": "V1",
+      "x": -2,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "12",
+        "ac": "0",
+        "wave": "none",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "5",
+          "td": "0",
+          "tr": "1n",
+          "tf": "1n",
+          "pw": "0.5m",
+          "per": "1m"
+        }
+      }
+    },
+    {
+      "id": "c2hfap9h",
+      "kind": "R",
+      "name": "R1",
+      "x": 4,
+      "y": -2,
+      "rot": 0,
+      "value": "10k"
+    },
+    {
+      "id": "ylbz8xt1",
+      "kind": "R",
+      "name": "R2",
+      "x": 4,
+      "y": 2,
+      "rot": 0,
+      "value": "4.7k"
+    },
+    {
+      "id": "4r8uplpw",
+      "kind": "GND",
+      "name": "",
+      "x": -2,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "rqjy8orl",
+      "kind": "GND",
+      "name": "",
+      "x": 4,
+      "y": 4,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "z89e2rd4",
+      "kind": "NET",
+      "name": "out",
+      "x": 4,
+      "y": 0,
+      "rot": 2,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "4fr1nuus",
+      "a": {
+        "x": -2,
+        "y": -2
+      },
+      "b": {
+        "x": -2,
+        "y": -4
+      }
+    },
+    {
+      "id": "rqlobl7g",
+      "a": {
+        "x": -2,
+        "y": -4
+      },
+      "b": {
+        "x": 4,
+        "y": -4
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "1m",
+      "tstep": "10u",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "10",
+      "fstop": "1meg",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "zkip4guv",
+          "expr": "V(out)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "idz8xqta",
+          "expr": "avg(V(out))"
+        }
+      ],
+      "ac": [],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}

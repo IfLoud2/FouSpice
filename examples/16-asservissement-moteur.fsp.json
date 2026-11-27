@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Asservissement de position (moteur DC + correcteur)",
+    "description": "E1 calcule l'erreur ref − y, C1 est le correcteur (P = 2), MOTEUR = 20/(s(1+0,05s)). Transitoire : réponse à un échelon. AC : V(y)/V(err) = gain de boucle → Interpréter. Essaie C1 = 2*(1+0.05*s)/(1+0.005*s) (avance de phase)."
+  },
+  "library": [],
+  "parts": [
+    {
+      "id": "8t4yn7wk",
+      "kind": "V",
+      "name": "VREF",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "value": "",
+      "src": {
+        "dc": "0",
+        "ac": "1",
+        "wave": "pulse",
+        "sin": {
+          "off": "0",
+          "amp": "1",
+          "freq": "1k"
+        },
+        "pulse": {
+          "v1": "0",
+          "v2": "1",
+          "td": "50m",
+          "tr": "1u",
+          "tf": "1u",
+          "pw": "1",
+          "per": "2"
+        }
+      }
+    },
+    {
+      "id": "gm2iygyz",
+      "kind": "GND",
+      "name": "",
+      "x": 0,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "snooy3jl",
+      "kind": "NET",
+      "name": "ref",
+      "x": 0,
+      "y": -2,
+      "rot": 2,
+      "value": ""
+    },
+    {
+      "id": "xt5eitmh",
+      "kind": "E",
+      "name": "E1",
+      "x": 6,
+      "y": 0,
+      "rot": 0,
+      "value": "1"
+    },
+    {
+      "id": "trslbexe",
+      "kind": "GND",
+      "name": "",
+      "x": 6,
+      "y": 2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "e8cnrvmv",
+      "kind": "NET",
+      "name": "err",
+      "x": 6,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "wo7kq186",
+      "kind": "TF",
+      "name": "C1",
+      "x": 12,
+      "y": -2,
+      "rot": 0,
+      "value": "2"
+    },
+    {
+      "id": "z53w1o5q",
+      "kind": "NET",
+      "name": "u",
+      "x": 16,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    },
+    {
+      "id": "2nfw3ptw",
+      "kind": "TF",
+      "name": "MOTEUR",
+      "x": 21,
+      "y": -2,
+      "rot": 0,
+      "value": "20/(s*(1+0.05*s))"
+    },
+    {
+      "id": "v1l593u4",
+      "kind": "NET",
+      "name": "y",
+      "x": 24,
+      "y": -2,
+      "rot": 0,
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "1qzuf628",
+      "a": {
+        "x": 0,
+        "y": -2
+      },
+      "b": {
+        "x": 3,
+        "y": -2
+      }
+    },
+    {
+      "id": "3q1qijwo",
+      "a": {
+        "x": 3,
+        "y": -2
+      },
+      "b": {
+        "x": 3,
+        "y": -1
+      }
+    },
+    {
+      "id": "k97ycpl8",
+      "a": {
+        "x": 6,
+        "y": -2
+      },
+      "b": {
+        "x": 9,
+        "y": -2
+      }
+    },
+    {
+      "id": "2p3iewrz",
+      "a": {
+        "x": 15,
+        "y": -2
+      },
+      "b": {
+        "x": 18,
+        "y": -2
+      }
+    },
+    {
+      "id": "z3le2p1f",
+      "a": {
+        "x": 24,
+        "y": -2
+      },
+      "b": {
+        "x": 24,
+        "y": 4
+      }
+    },
+    {
+      "id": "jek38j6t",
+      "a": {
+        "x": 24,
+        "y": 4
+      },
+      "b": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "id": "fkb9ul7i",
+      "a": {
+        "x": 3,
+        "y": 4
+      },
+      "b": {
+        "x": 3,
+        "y": 1
+      }
+    }
+  ],
+  "probes": [],
+  "analysis": {
+    "mode": "tran",
+    "tran": {
+      "tstop": "600m",
+      "tstep": "0.5m",
+      "tstart": "0"
+    },
+    "ac": {
+      "fstart": "0.1",
+      "fstop": "10k",
+      "ppd": "50"
+    },
+    "dc": {
+      "src": "V1",
+      "start": "0",
+      "stop": "5",
+      "step": "10m"
+    },
+    "rows": {
+      "tran": [
+        {
+          "id": "upahvtci",
+          "expr": "V(ref)",
+          "plot": 1,
+          "color": "#0072BD",
+          "on": true
+        },
+        {
+          "id": "p6a5jlm5",
+          "expr": "V(y)",
+          "plot": 1,
+          "color": "#D95319",
+          "on": true
+        },
+        {
+          "id": "x4114gfy",
+          "expr": "V(u)",
+          "plot": 2,
+          "color": "#EDB120",
+          "on": true
+        }
+      ],
+      "ac": [
+        {
+          "id": "2lyde7v3",
+          "expr": "db(V(y)/V(err))",
+          "plot": 1,
+          "color": "#7E2F8E",
+          "on": true
+        },
+        {
+          "id": "re5pjisa",
+          "expr": "ph(V(y)/V(err))",
+          "plot": 2,
+          "color": "#77AC30",
+          "on": true
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "meas": {
+      "tran": [
+        {
+          "id": "9i0huhbp",
+          "expr": "max(V(y))"
+        },
+        {
+          "id": "te82ar8s",
+          "expr": "final(V(y))"
+        }
+      ],
+      "ac": [
+        {
+          "id": "1luna6y1",
+          "expr": "pm(V(y)/V(err))"
+        },
+        {
+          "id": "3goeli9z",
+          "expr": "cross(db(V(y)/V(err)), 0)"
+        }
+      ],
+      "dc": [],
+      "noise": []
+    },
+    "step": {
+      "on": false,
+      "part": "R1",
+      "param": "value",
+      "mode": "list",
+      "from": "1k",
+      "to": "10k",
+      "by": "1k",
+      "count": "5",
+      "list": "500, 1k, 2k, 5k"
+    },
+    "noise": {
+      "out": "out",
+      "ref": "",
+      "src": "V1"
+    },
+    "mc": {
+      "on": false,
+      "kind": "mc",
+      "runs": "50",
+      "dist": "gauss",
+      "seed": "1",
+      "deftol": ""
+    },
+    "temp": "27"
+  }
+}
