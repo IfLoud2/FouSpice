@@ -3,6 +3,8 @@ $Root = Split-Path -Parent $PSScriptRoot
 $KeyDir = Join-Path $HOME ".tauri"
 $Key = Join-Path $KeyDir "fouspice.key"
 $Conf = Join-Path $Root "src-tauri\tauri.conf.json"
+$env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw "GitHub CLI (gh) introuvable : winget install GitHub.cli puis rouvre PowerShell" }
 
 if (-not (Test-Path $Key)) {
     New-Item -ItemType Directory -Force -Path $KeyDir | Out-Null
@@ -26,6 +28,8 @@ $Sec = Read-Host "Mot de passe de la cle (pour GitHub)" -AsSecureString
 $Plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($Sec))
 Push-Location $Root
 Get-Content $Key -Raw | gh secret set TAURI_SIGNING_PRIVATE_KEY
+if ($LASTEXITCODE -ne 0) { Pop-Location; throw "Echec de gh secret set (depot GitHub cree ? gh auth login fait ?)" }
 gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD --body $Plain
+if ($LASTEXITCODE -ne 0) { Pop-Location; throw "Echec de gh secret set" }
 Pop-Location
 Write-Host "Secrets GitHub configures. Sauvegarde $Key hors de ce PC : sans elle, plus aucune mise a jour possible pour les versions installees."
