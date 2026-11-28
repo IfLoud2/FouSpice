@@ -2,7 +2,7 @@ import { parseTol } from "../montecarlo";
 import { createContext, useContext, useState } from "react";
 import { useStore } from "../store";
 import { KINDS, Part, SrcParams } from "../model";
-import { availableModels } from "../library";
+import { availableModels, type LibFile } from "../library";
 import { eng, parseSpice, validValue } from "../units";
 import { parsePwl } from "../pwl";
 import { realize } from "../laplace";
@@ -159,9 +159,11 @@ function PwlFields({ part }: { part: Part }) {
   );
 }
 
+const NO_LIB: LibFile[] = [];
+
 function ModelField({ part }: { part: Part }) {
   const update = useUpdater();
-  const lib = useStore((s) => s.doc.library ?? []);
+  const lib = useStore((s) => s.doc.library ?? NO_LIB);
   const models = availableModels(part.kind, lib);
   const cur = models.find((m) => m.name.toLowerCase() === (part.model ?? "").toLowerCase());
   return (

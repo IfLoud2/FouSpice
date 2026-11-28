@@ -3,8 +3,10 @@ import { useStore } from "../store";
 import { BUILTINS, LibFile, parseLib } from "../library";
 import { uid } from "../model";
 
+const NO_LIB: LibFile[] = [];
+
 export function LibraryPanel() {
-  const lib = useStore((s) => s.doc.library ?? []);
+  const lib = useStore((s) => s.doc.library ?? NO_LIB);
   const change = useStore((s) => s.change);
   const fileRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
